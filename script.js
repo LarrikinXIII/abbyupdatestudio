@@ -1,4 +1,4 @@
-const FORM_ENDPOINT = "https://formspree.io/f/xljrogjq";
+const UPDATE_API_URL = "https://xinavane-family-order.onrender.com/api/digicard-update";
 const DATA_URL = "https://script.google.com/macros/s/AKfycbyAHYX4sGp1XWm1HGxUAUzgYJCIXJVCzhICTVuTH7RnERISmhpTW0nIUj9BJLay3FAM/exec";
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -269,38 +269,111 @@ $("[data-add-mix]")?.addEventListener("click", () => addMix());
 
 const form = $("#updateForm");
 const status = $("#formStatus");
+const submitButton = $(".submit-button");
 
-form.action = FORM_ENDPOINT;
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve({
+      name: file.name,
+      type: file.type || "application/octet-stream",
+      size: file.size,
+      data: reader.result
+    });
+    reader.onerror = () => reject(new Error(`Could not read ${file.name}`));
+    reader.readAsDataURL(file);
+  });
+}
+
+function collectTextFields() {
+  const fields = {};
+  const elements = form.querySelectorAll('input:not([type="file"]):not([type="checkbox"]), textarea, select');
+
+  elements.forEach(element => {
+    if (!element.name) return;
+    fields[element.name] = element.value.trim();
+  });
+
+  return fields;
+}
+
+async function collectImageFiles() {
+  const fileInputs = [...form.querySelectorAll('input[type="file"]')];
+  const images = [];
+
+  for (const input of fileInputs) {
+    for (const file of [...input.files]) {
+      if (!file.type.startsWith("image/")) continue;
+
+      // Keep individual uploads reasonable for email delivery and the 20 MB JSON API body.
+      if (file.size > 6 * 1024 * 1024) {
+        throw new Error(`${file.name} is larger than 6 MB. Please upload a smaller image.`);
+      }
+
+      const encoded = await readFileAsDataURL(file);
+      encoded.field = input.name || "Image Upload";
+      encoded.name = `${input.name || "DigiCard Image"} - ${file.name}`;
+      images.push(encoded);
+    }
+  }
+
+  return images;
+}
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  if (FORM_ENDPOINT.includes("YOUR_FORM_ID")) {
-    status.textContent = "Formspree is not connected yet. Replace YOUR_FORM_ID in script.js with your Formspree endpoint.";
-    return;
+  const originalText = submitButton?.textContent || "Submit Update Request ↗";
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending update…";
   }
 
-  status.textContent = "Sending update request…";
+  status.textContent = "Preparing your update request…";
 
   try {
-    const formData = new FormData(form);
-    const response = await fetch(FORM_ENDPOINT, {
+    const fields = collectTextFields();
+    const images = await collectImageFiles();
+
+    const payload = {
+      requestId: "DC-" + Date.now().toString().slice(-8),
+      client: fields.client || "DJ ABBY",
+      cardUrl: fields.card_url || window.location.href,
+      customerEmail: fields.email || "",
+      notes: fields["Client Notes"] || "",
+      fields,
+      images
+    };
+
+    status.textContent = images.length
+      ? `Uploading ${images.length} image${images.length === 1 ? "" : "s"} and sending request…`
+      : "Sending update request…";
+
+    const response = await fetch(UPDATE_API_URL, {
       method: "POST",
-      body: formData,
-      headers: {
-        Accept: "application/json"
-      }
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
     });
 
+    let data = {};
+    try {
+      data = await response.json();
+    } catch (_) {}
+
     if (!response.ok) {
-      throw new Error("Submission failed.");
+      throw new Error(data.error || `Submission failed (${response.status}).`);
     }
 
-    status.textContent = "Update request sent to Xinavane. Thank you.";
+    status.textContent = `Update request ${payload.requestId} sent to Xinavane successfully.`;
     form.classList.add("submitted");
   } catch (error) {
     console.error(error);
-    status.textContent = "Could not send the request. Please try again.";
+    status.textContent = error.message || "Could not send the request. Please try again.";
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = originalText;
+    }
   }
 });
 

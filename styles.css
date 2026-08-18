@@ -443,3 +443,5 @@ footer{
 @media(prefers-reduced-motion:reduce){
   *{scroll-behavior:auto!important}
 }
+
+.submit-button:disabled{opacity:.58;cursor:wait;}

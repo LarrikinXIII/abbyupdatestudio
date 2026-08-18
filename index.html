@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09070e">
+  <meta name="description" content="DJ ABBY DigiCard Update Studio">
+  <title>DJ ABBY — Update Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner shell">
+      <div>
+        <small>Xinavane DigiCard</small>
+        <strong>Update Studio</strong>
+      </div>
+      <a href="../" class="view-card">View Live Card ↗</a>
+    </div>
+  </div>
+
+  <main class="studio">
+    <form id="updateForm" method="POST" enctype="multipart/form-data">
+
+      <!-- Helpful hidden metadata -->
+      <input type="hidden" name="client" value="DJ ABBY">
+      <input type="hidden" name="request_type" value="DigiCard Update">
+      <input type="hidden" name="card_url" value="https://xinavane.com/digicard/abby">
+
+      <section class="hero-editor">
+        <div class="hero-bg-layer" aria-hidden="true">
+          <img src="hero-background.png" alt="">
+        </div>
+
+        <div class="hero-subject-layer" aria-hidden="true">
+          <img src="hero-subject.png" alt="">
+        </div>
+
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <div class="hero-editor-content shell">
+          <div class="studio-badge">Edit your live card content</div>
+
+          <div class="hero-fields">
+            <label class="field field--headline">
+              <span>Artist name</span>
+              <input name="Artist Name" value="DJ ABBY">
+            </label>
+
+            <label class="field">
+              <span>Genre</span>
+              <input name="Genre" data-key="Genre" value="Afro House · R&B · Open Format">
+            </label>
+
+            <label class="field">
+              <span>Hero description</span>
+              <textarea name="subtext" data-key="subtext">High-energy sets, sharp transitions and a nightlife aesthetic built for clubs, private events and brand experiences.</textarea>
+            </label>
+
+            <div class="hero-upload-grid">
+              <label class="upload-box">
+                <span>Replace hero subject</span>
+                <input type="file" name="Hero Subject" accept="image/*">
+                <b>Upload PNG / Image</b>
+              </label>
+
+              <label class="upload-box">
+                <span>Replace hero background</span>
+                <input type="file" name="Hero Background" accept="image/*">
+                <b>Upload Background</b>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <small>Profile & contact</small>
+              <h2>Contact Details</h2>
+            </div>
+            <span>01</span>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Contact number</span>
+              <input name="Contact Number" data-key="Contact Number" placeholder="+973 ...">
+            </label>
+
+            <label class="field">
+              <span>Instagram</span>
+              <input name="IG" data-key="IG" placeholder="@djabby or URL">
+            </label>
+
+            <label class="field">
+              <span>TikTok</span>
+              <input name="TT" data-key="TT" placeholder="@djabby or URL">
+            </label>
+
+            <label class="field">
+              <span>SoundCloud</span>
+              <input name="SC" data-key="SC" placeholder="SoundCloud URL">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <small>Schedule</small>
+              <h2>Upcoming Events</h2>
+            </div>
+            <span>02</span>
+          </div>
+
+          <div id="eventsContainer" class="repeat-list"></div>
+
+          <button class="add-button" type="button" data-add-event>
+            <span>＋</span> Add More Event
+          </button>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <small>Photography</small>
+              <h2>Gallery</h2>
+            </div>
+            <span>03</span>
+          </div>
+
+          <div id="galleryContainer" class="gallery-edit-grid">
+            <article class="gallery-upload-card">
+              <div class="gallery-preview">
+                <img src="hero-subject.png" alt="">
+              </div>
+              <label class="upload-box upload-box--compact">
+                <span>Gallery image 1</span>
+                <input type="file" name="Gallery Image 1" accept="image/*">
+                <b>Choose replacement</b>
+              </label>
+              <label class="field">
+                <span>Caption</span>
+                <input name="Gallery Caption 1" value="Live Set">
+              </label>
+            </article>
+          </div>
+
+          <button class="add-button" type="button" data-add-gallery>
+            <span>＋</span> Add More Image
+          </button>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <small>Short-form content</small>
+              <h2>TikTok / Reels</h2>
+            </div>
+            <span>04</span>
+          </div>
+
+          <div id="tiktokContainer" class="repeat-list"></div>
+
+          <button class="add-button" type="button" data-add-tiktok>
+            <span>＋</span> Add More TikTok
+          </button>
+        </div>
+      </section>
+
+      <section class="editor-section">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <small>Audio</small>
+              <h2>Featured Mixes</h2>
+            </div>
+            <span>05</span>
+          </div>
+
+          <div id="mixesContainer" class="repeat-list"></div>
+
+          <button class="add-button" type="button" data-add-mix>
+            <span>＋</span> Add More Mix
+          </button>
+        </div>
+      </section>
+
+      <section class="submit-section">
+        <div class="shell">
+          <div class="submit-card">
+            <div>
+              <small>Managed by Xinavane</small>
+              <h2>Ready to request your update?</h2>
+              <p>Review your changes, then submit them to Xinavane. Changes are reviewed before they are published to your live DigiCard.</p>
+            </div>
+
+            <label class="field field--light">
+              <span>Your email</span>
+              <input type="email" name="email" required placeholder="you@example.com">
+            </label>
+
+            <label class="field field--light">
+              <span>Anything else?</span>
+              <textarea name="Client Notes" placeholder="Optional notes for Xinavane"></textarea>
+            </label>
+
+            <label class="check-row">
+              <input type="checkbox" required>
+              <span>I understand that submitting this form requests an update and does not publish changes automatically.</span>
+            </label>
+
+            <button class="submit-button" type="submit">Submit Update Request ↗</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Powered by <a href="https://xinavane.com" target="_blank" rel="noreferrer">Xinavane.com</a></span>
+      <a class="get-yours" href="https://xinavane.com/contact" target="_blank" rel="noreferrer">Get Yours ↗</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

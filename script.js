@@ -1,4 +1,4 @@
-const FORM_ENDPOINT = "https://formspree.io/f/mkolkyll";
+const FORM_ENDPOINT = "https://formspree.io/f/xljrogjq";
 const DATA_URL = "https://script.google.com/macros/s/AKfycbyAHYX4sGp1XWm1HGxUAUzgYJCIXJVCzhICTVuTH7RnERISmhpTW0nIUj9BJLay3FAM/exec";
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
